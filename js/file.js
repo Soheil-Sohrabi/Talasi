@@ -45,35 +45,3 @@ $(document).ready(function () // وقتي صفحه کاملا لود شد تاب
 {
   setInterval('updateClock()', 1000);
 });
-
-
-
-var apiKey = "3bff8c7466b5a4927bad5f5ade01623d"; // کلید API شما
-var requestOptions = {
-    method: 'GET',
-    redirect: 'follow'
-};
-
-fetch(`https://api.metalpriceapi.com/v1/latest?api_key=${apiKey}&base=USD&currencies=XAU`, requestOptions)
-    .then(response => response.json())
-    .then(result => {
-        console.log(result); // چاپ داده‌ها برای بررسی
-        if (result && result.rates && result.rates.XAU) {
-            let goldPriceUSD = parseFloat(result.rates.XAU); // قیمت طلا به دلار
-            let additionalAmount = 4614000; // عدد ۴۳۴۸۰۰۰ که می‌خواهیم به قیمت طلا اضافه کنیم
-
-            // محاسبه قیمت نهایی
-            let finalPrice = goldPriceUSD + additionalAmount; // قیمت طلا به دلار به اضافه عدد ۴۳۴۸۰۰۰
-            let formattedPrice = finalPrice.toLocaleString(); // فرمت کردن عدد به وسیله کاما
-
-            // فقط نمایش قیمت طلا به دلار + عدد اضافه شده
-            document.getElementById("goldPrice").innerText = "" + formattedPrice + " تومان";
-        } else {
-            document.getElementById("goldPrice").innerText = "خطا در دریافت قیمت طلا.";
-        }
-    })
-    .catch(error => {
-        document.getElementById("goldPrice").innerText = "خطا در بارگذاری قیمت.";
-        console.log('error', error);
-    });
- 

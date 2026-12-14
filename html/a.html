@@ -3,22 +3,36 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="talasea demo site">
+    <meta name="description" content="Talasea: buy and sell melted gold online at live market prices.">
     <meta name="keywords" content="talasea demo site طلا طلاسی دمو قالب">
     <meta name="author" content="soheil sohrabi">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
         integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <title>طلاسی | خرید و فروش طلای آب شده آنلاین</title>
-    <link rel="icon" href="../images/download.htm" type="image/x-icon">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script src="../js/file.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-    <script src="https://cdn.jsdelivr.net/npm/moment-jalaali@0.9.1/moment-jalaali.js"></script>
-    <link href="../css/.css" rel="stylesheet" type="text/css">
+    <link href="../css/a.css" rel="stylesheet" type="text/css">
+<link rel="canonical" href="https://talasea-soheil.netlify.app/html/a.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talasea">
+<meta property="og:title" content="طلاسی | خرید و فروش طلای آب شده آنلاین">
+<meta property="og:description" content="Persian site for buying and selling melted gold online at live market prices.">
+<meta property="og:url" content="https://talasea-soheil.netlify.app/html/a.html">
+<meta property="og:image" content="https://soheilsohrabi.com/assets/og/talasea.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Talasea website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="طلاسی | خرید و فروش طلای آب شده آنلاین">
+<meta name="twitter:description" content="Persian site for buying and selling melted gold online at live market prices.">
+<meta name="twitter:image" content="https://soheilsohrabi.com/assets/og/talasea.jpg">
 </head>
 
 <body>
@@ -1369,66 +1383,7 @@
         chart.render();
     </script>
     <script>
-    
-        document.addEventListener("DOMContentLoaded", function () {
-            const ratio = 4348000;
-    
-            const form1 = document.getElementById("form1");
-            const form2 = document.getElementById("form2");
-    
-    
-            function formatNumber(number) {
-                return number.toLocaleString("fa-IR", { maximumFractionDigits: 6 });
-            }
-    
-    
-            function updateForm2FromForm1() {
-                const value1 = parseFloat(form1.value) || 0;
-                const calculatedValue = value1 * ratio;
-                form2.value = formatNumber(calculatedValue);
-            }
-    
-    
-            function updateForm1FromForm2() {
-                const value2 = parseFloat(form2.value.replace(/,/g, '')) || 0;
-                const calculatedValue = value2 / ratio;
-                form1.value = formatNumber(calculatedValue);
-            }
-    
-    
-            function clearIfZero(event) {
-                if (event.target.value === "0") {
-                    event.target.value = "";
-                }
-            }
-    
-    
-            function restoreIfEmpty(event) {
-                if (event.target.value.trim() === "") {
-                    event.target.value = "0";
-                    if (event.target.id === "form1") updateForm2FromForm1();
-                    if (event.target.id === "form2") updateForm1FromForm2();
-                }
-            }
-    
-            form1.addEventListener("input", updateForm2FromForm1);
-            form2.addEventListener("input", updateForm1FromForm2);
-            form1.addEventListener("focus", clearIfZero);
-            form2.addEventListener("focus", clearIfZero);
-            form1.addEventListener("blur", restoreIfEmpty);
-            form2.addEventListener("blur", restoreIfEmpty);
-    
-    
-            function fetchGoldPrice() {
-    
-                const goldPrice = 4348000;
-    
-                document.getElementById("goldPrice").textContent = `${goldPrice.toLocaleString("fa-IR")} تومان`;
-            }
-    
-    
-            fetchGoldPrice();
-        });
+        document.getElementById("goldPrice").textContent = (4348000).toLocaleString("fa-IR") + " تومان";
     </script>
     
 </body>
